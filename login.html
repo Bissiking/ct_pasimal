@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CT PASIMAL — Connexion</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 0%, #2b3644 0%, #1b2128 60%, #14181d 100%);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #e8edf2;
+    }
+    .sas {
+      text-align: center;
+      padding: 3rem 2rem;
+      max-width: 420px;
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 1.25rem;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.9rem;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(231, 76, 60, 0.35);
+    }
+    h1 { font-size: 1.7rem; letter-spacing: 2px; }
+    p.sub { margin: 0.5rem 0 2.2rem; color: #9aa7b5; font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 10px;
+      background: #27ae60;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(39, 174, 96, 0.4); }
+    .hint { margin-top: 1.6rem; font-size: 0.8rem; color: #6c7886; }
+  </style>
+</head>
+<body>
+  <div class="sas">
+    <div class="logo">CT</div>
+    <h1>PASIMAL</h1>
+    <p class="sub">Centre de contrôle technique · n° 666<br>Connecte-toi pour contrôler des véhicules qui n'auraient jamais dû rouler.</p>
+    <a class="btn" href="/auth/login">🔐 Se connecter avec Kyros</a>
+    <p class="hint">La partie est sauvegardée sous ton compte : tu peux reprendre plus tard.</p>
+  </div>
+</body>
+</html>

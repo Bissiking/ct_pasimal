@@ -1,0 +1,182 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CT PASIMAL — Contrôle Technique Simulator</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <!-- ====== HEADER / PANEAU DU CENTRE ====== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">CT</div>
+      <div class="brand-text">
+        <h1>PASIMAL</h1>
+        <p>Centre de contrôle technique · n° 666</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="info-chip">
+        <span class="chip-label">Véhicule</span>
+        <span id="vehCounter" class="chip-value">1</span>
+      </div>
+      <div class="info-chip">
+        <span class="chip-label">Difficulté</span>
+        <span id="diffChip" class="chip-value">Débutant</span>
+      </div>
+      <span id="userChip" class="user-chip hidden"></span>
+      <button id="btnSave" class="btn btn-small btn-save">💾 Sauvegarder</button>
+      <a id="btnLogout" class="btn btn-small btn-ghost" href="/auth/logout">Déconnexion</a>
+    </div>
+  </header>
+
+  <!-- ====== ZONE DE JEU ====== -->
+  <main class="layout">
+
+    <!-- PARTIE GAUCHE : le véhicule sur le pont -->
+    <section class="col col-left">
+      <div class="panel garage-panel">
+        <div class="garage">
+          <!-- panneau + outils + lumière -->
+          <div class="garage-sign">CT&nbsp;PASIMAL<br><span>contrôle technique</span></div>
+          <div class="garage-tools">
+            <span class="tool">🔧</span>
+            <span class="tool">🔩</span>
+            <span class="tool">🛞</span>
+          </div>
+          <div class="garage-lamp">
+            <div class="lamp-cord"></div>
+            <div class="lamp-head"></div>
+          </div>
+
+          <!-- pont élévateur -->
+          <div class="lift">
+            <div class="lift-post left"></div>
+            <div class="lift-post right"></div>
+            <div class="lift-platform"></div>
+          </div>
+
+          <!-- voiture -->
+          <div id="carStage" class="car-stage">
+            <div id="carSvg" class="car-svg"></div>
+          </div>
+
+          <!-- marquage au sol -->
+          <div class="floor-markings">
+            <div class="floor-line"></div>
+            <div class="floor-hazard"></div>
+          </div>
+        </div>
+
+        <div class="car-plate">
+          <div class="plate" id="plate">AB-123-CD</div>
+          <div class="car-title" id="carTitle">Renault Clio</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE CENTRALE : fiche d'inspection -->
+    <section class="col col-center">
+      <div class="panel sheet-panel">
+        <div class="sheet-head">
+          <h2>FICHE D'INSPECTION</h2>
+          <span class="sheet-number" id="sheetNumber">N° CT-00001</span>
+        </div>
+
+        <div class="sheet-vehicle">
+          <div class="sheet-brand" id="sheetBrand">Renault Clio</div>
+          <div class="sheet-meta">
+            <span id="sheetYear">2007</span>
+            <span id="sheetMileage">284 312 km</span>
+          </div>
+        </div>
+
+        <div id="inspectionList" class="inspection-list"></div>
+
+        <div id="ownerBox" class="owner-box">
+          <div class="owner-label">Témoignage du propriétaire</div>
+          <div class="owner-comment" id="ownerComment">«&nbsp;Elle a toujours fait ça.&nbsp;»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTIE DROITE : infos du contrôleur -->
+    <section class="col col-right">
+      <div class="panel stats-panel">
+        <h2 class="panel-title">Rapport Pasimal</h2>
+        <div class="stat-row">
+          <span class="stat-label">💶 Argent</span>
+          <span class="stat-value" id="statMoney">0 €</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">🏆 Score</span>
+          <span class="stat-value" id="statScore">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">🚗 Véhicules contrôlés</span>
+          <span class="stat-value" id="statVehicles">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">✅ Bonnes décisions</span>
+          <span class="stat-value" id="statGood">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">❌ Erreurs</span>
+          <span class="stat-value" id="statBad">0</span>
+        </div>
+        <div class="stat-row series">
+          <span class="stat-label">🔥 Série</span>
+          <span class="stat-value" id="statStreak">×0</span>
+        </div>
+      </div>
+
+      <div class="panel pasimal-panel">
+        <div class="pasimal-avatar">🧔</div>
+        <div class="pasimal-quote" id="pasimalQuote">
+          «&nbsp;Bon… c'est pas idéal. Mais c'est Pasimal.&nbsp;»
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== BOUTONS ====== -->
+  <footer class="controls">
+    <button id="btnValidate" class="btn btn-validate">✅ VALIDÉ</button>
+    <button id="btnRefuse" class="btn btn-refuse">❌ REFUSÉ</button>
+  </footer>
+
+  <!-- ====== FLASH INFO ====== -->
+  <div id="flashOverlay" class="flash-overlay">
+    <div class="flash-card">
+      <div class="flash-tag">🚨 FLASH INFO</div>
+      <p id="flashText"></p>
+      <button id="flashClose" class="btn btn-small">Compris</button>
+    </div>
+  </div>
+
+  <!-- ====== REPRISE DE PARTIE ====== -->
+  <div id="resumeOverlay" class="resume-overlay hidden">
+    <div class="resume-card">
+      <div class="resume-title">🛠️ Une partie est en cours</div>
+      <p class="resume-summary" id="resumeSummary"></p>
+      <div class="resume-actions">
+        <button id="btnResume" class="btn btn-validate">▶ Reprendre</button>
+        <button id="btnNewGame" class="btn btn-refuse">🔄 Nouvelle partie</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== TOAST ====== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/ct_points.js"></script>
+  <script src="js/defects.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
